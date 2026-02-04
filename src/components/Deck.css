@@ -1,0 +1,71 @@
+.deck-container {
+    padding: 1rem;
+}
+
+.deck-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+
+.deck-header h2 {
+    font-family: var(--font-heading);
+    color: var(--accent-gold);
+    margin: 0;
+}
+
+.print-hint {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.empty-deck {
+    text-align: center;
+    padding: 3rem;
+    border: 2px dashed var(--glass-border);
+    border-radius: 12px;
+    color: var(--text-secondary);
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+/* PRINT STYLES */
+@media print {
+    .deck-container {
+        padding: 0;
+        width: 100%;
+    }
+
+    .deck-header {
+        display: none;
+    }
+
+    .empty-deck {
+        display: none;
+    }
+
+    /* Reset grid for print to simple flow or precise grid */
+    .cards-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0;
+        justify-content: flex-start;
+    }
+
+    .card-wrapper {
+        /* A4 is approx 210mm wide. 3 cards of 63mm = 189mm. Matches standard 9-pocket page */
+        width: 63mm;
+        height: 88mm;
+        margin: 2mm;
+        /* small margin for cutting */
+        page-break-inside: avoid;
+    }
+}
