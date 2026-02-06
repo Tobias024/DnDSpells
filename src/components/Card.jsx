@@ -76,10 +76,11 @@ const Card = ({ spell, onRemove, condensed = false, t }) => {
     const getFontSizeClass = () => {
         const length = getContentLength();
 
-        if (length < 400) return 'text-short';       // Large font
-        if (length < 900) return 'text-medium';      // Medium font
-        if (length < 1400) return 'text-long';       // Small font
-        return 'text-extra-long';                     // Extra small for very long spells
+        if (length < 300) return 'text-short';       // Large font, 1 column
+        if (length < 500) return 'text-medium';      // Medium font, 1 column
+        if (length < 700) return 'text-long';        // Small font, 2 columns 
+        if (length < 900) return 'text-extra-long';  // Smaller font, 2 columns
+        return 'text-massive';                        // Smallest font, 2 columns
     };
 
     return (
