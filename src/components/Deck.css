@@ -37,35 +37,55 @@
     gap: 1.5rem;
 }
 
-/* PRINT STYLES */
+/* ============================================
+   PRINT STYLES - Force Row Separation
+   ============================================ */
 @media print {
     .deck-container {
-        padding: 0;
-        width: 100%;
+        padding: 0 !important;
+        margin: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
     }
 
-    .deck-header {
-        display: none;
-    }
-
+    .deck-header,
     .empty-deck {
-        display: none;
+        display: none !important;
     }
 
-    /* Reset grid for print to simple flow or precise grid */
     .cards-grid {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0;
-        justify-content: flex-start;
+        display: block !important;
+        padding: 3mm !important;
+        text-align: center !important;
+        font-size: 0;
+        height: auto !important;
+        overflow: visible !important;
     }
 
     .card-wrapper {
-        /* A4 is approx 210mm wide. 3 cards of 63mm = 189mm. Matches standard 9-pocket page */
-        width: 63mm;
-        height: 88mm;
-        margin: 2mm;
-        /* small margin for cutting */
-        page-break-inside: avoid;
+        display: inline-block !important;
+
+        /* Width includes card + horizontal spacing */
+        width: 67mm !important;
+
+        /* Height MUST be larger than card to create vertical gap */
+        height: 110mm !important;
+        min-height: 110mm !important;
+
+        /* No margin - spacing is built into dimensions */
+        margin: 0 !important;
+
+        /* Padding creates the visual gap around the card */
+        padding: 2mm !important;
+        padding-bottom: 12mm !important;
+
+        vertical-align: top !important;
+        text-align: left !important;
+        font-size: 1rem !important;
+        box-sizing: border-box !important;
+
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
     }
 }

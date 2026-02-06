@@ -115,13 +115,23 @@ export const getAllSpells = async (language = 'en') => {
                 finalName = esName;
                 if (esMatch.descripcion) {
                     // Spanish Full Data
+                    // IMPORTANT: descripcion may be an array with [imperial, metric] versions
+                    // Take only the FIRST element to avoid duplication
+                    const descArray = Array.isArray(esMatch.descripcion)
+                        ? [esMatch.descripcion[0]]  // Take only first (imperial) version
+                        : [esMatch.descripcion];
+
+                    const higherLevelArray = Array.isArray(esMatch.a_niveles_superiores)
+                        ? [esMatch.a_niveles_superiores[0]] // Same for higher level
+                        : esMatch.a_niveles_superiores ? [esMatch.a_niveles_superiores] : [];
+
                     finalData = {
                         index: index,
                         name: esMatch.nombre,
-                        desc: esMatch.descripcion,
-                        higher_level: esMatch.a_niveles_superiores || [],
-                        range: Array.isArray(esMatch.alcance) ? esMatch.alcance.join(' / ') : esMatch.alcance,
-                        components: Array.isArray(esMatch.componentes) ? esMatch.componentes.join(' ') : esMatch.componentes,
+                        desc: descArray,
+                        higher_level: higherLevelArray,
+                        range: Array.isArray(esMatch.alcance) ? esMatch.alcance[0] : esMatch.alcance,
+                        components: Array.isArray(esMatch.componentes) ? esMatch.componentes.join(', ') : esMatch.componentes,
                         material: esMatch.materiales,
                         ritual: esMatch.ritual,
                         duration: esMatch.duracion,
