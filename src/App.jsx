@@ -5,11 +5,14 @@ import ClassFilter from './components/ClassFilter';
 import SpellList from './components/SpellList';
 import Deck from './components/Deck';
 import Settings from './components/Settings';
+import Spellbook from './components/Spellbook';
 import { useLanguage } from './context/LanguageContext';
+import { useTheme } from './context/ThemeContext';
 import './index.css';
 
 function App() {
   const { language, t } = useLanguage();
+  const { viewMode } = useTheme();
   const [allSpells, setAllSpells] = useState([]);
   const [filteredSpells, setFilteredSpells] = useState([]);
   const [selectedSpells, setSelectedSpells] = useState(() => {
@@ -166,7 +169,11 @@ function App() {
             </div>
 
             <div className="right-panel">
-              <Deck cards={selectedSpells} onRemove={handleRemoveSpell} t={t} />
+              {viewMode === 'book' ? (
+                <Spellbook spells={selectedSpells} onRemove={handleRemoveSpell} t={t} />
+              ) : (
+                <Deck cards={selectedSpells} onRemove={handleRemoveSpell} t={t} />
+              )}
             </div>
           </div>
         </section>
